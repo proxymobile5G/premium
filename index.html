@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Proxy 5G</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#0f172a;
+  color:#fff;
+}
+
+/* NAVBAR */
+nav {
+  display:flex;
+  justify-content:space-between;
+  padding:15px 30px;
+  background:#020617;
+}
+nav a { color:#fff; text-decoration:none; margin:0 10px; }
+
+.dropdown {
+  position:relative;
+  display:inline-block;
+}
+.dropdown-content {
+  display:none;
+  position:absolute;
+  background:#1e293b;
+  padding:10px;
+}
+.dropdown:hover .dropdown-content {
+  display:block;
+}
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:80px 20px;
+}
+.btn {
+  padding:10px 20px;
+  background:#6366f1;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+}
+
+/* CARDS */
+.container {
+  padding:40px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card {
+  background:#1e293b;
+  padding:20px;
+  border-radius:10px;
+}
+
+/* MODAL */
+.modal {
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.7);
+}
+.modal-content {
+  background:#020617;
+  padding:20px;
+  margin:10% auto;
+  width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div>Proxy5G</div>
+  <div>
+    <div class="dropdown">
+      <a href="#">Products</a>
+      <div class="dropdown-content">
+        <a href="#">USA</a><br>
+        <a href="#">Canada</a><br>
+        <a href="#">Europe</a>
+      </div>
+    </div>
+    <a href="#" onclick="showLogin()">Login</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Mobile 5G Proxy Infrastructure</h1>
+  <p>Reliable mobile IP solutions with automatic rotation</p>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container">
+  <h2>Products</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>🇺🇸 USA Proxy</h3>
+      <p>200 Ports • Rotating</p>
+      <h3>$199</h3>
+      <button class="btn" onclick="order()">Order</button>
+    </div>
+
+    <div class="card">
+      <h3>🇨🇦 Canada Proxy</h3>
+      <p>200 Ports • Rotating</p>
+      <h3>$199</h3>
+      <button class="btn" onclick="order()">Order</button>
+    </div>
+
+    <div class="card">
+      <h3>🇪🇺 Europe Proxy</h3>
+      <p>Multiple Regions</p>
+      <h3>$199</h3>
+      <button class="btn" onclick="order()">Order</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkout" class="modal">
+  <div class="modal-content">
+    <h3>Select Payment</h3>
+    <button class="btn" onclick="pay('btc')">Bitcoin</button>
+    <button class="btn" onclick="pay('ltc')">Litecoin</button>
+    <button class="btn" onclick="pay('doge')">Dogecoin</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="payment" class="modal">
+  <div class="modal-content">
+    <h3>Payment</h3>
+    <p id="paytext"></p>
+    <button class="btn" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="login" class="modal">
+  <div class="modal-content">
+    <h3>Login</h3>
+    <input placeholder="Email"><br><br>
+    <input placeholder="Password" type="password"><br><br>
+    <button class="btn">Sign In</button>
+  </div>
+</div>
+
+<script>
+function order(){
+  document.getElementById("checkout").style.display="block";
+}
+
+function pay(type){
+  let text="";
+  if(type=="btc"){
+    text="Send 0.0031 BTC to:<br>bc1qp4zyep5rr3wf9nsver30qe8g9lrgf2ywwl0l38wxelzexvt4kdestr4lwl";
+  }
+  if(type=="ltc"){
+    text="Send 2.5 LTC to:<br>MG4cyJMvVu8k9xV5kgE8k9q6gjLbTd9Pfm";
+  }
+  if(type=="doge"){
+    text="Send 1300 DOGE to:<br>DENmzyGfjPWbMz6uYEK3sTbYfndRw9XB3u";
+  }
+
+  document.getElementById("checkout").style.display="none";
+  document.getElementById("payment").style.display="block";
+  document.getElementById("paytext").innerHTML=text;
+}
+
+function closeModal(){
+  document.getElementById("payment").style.display="none";
+}
+
+function showLogin(){
+  document.getElementById("login").style.display="block";
+}
+</script>
+
+</body>
+</html>
